@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Optimization Demo</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        .image-card { margin-bottom: 40px; border: 1px solid #ddd; padding: 15px; border-radius: 8px; }
+        /* Demonstrating responsive images via CSS */
+        img { max-width: 100%; height: auto; display: block; margin-top: 10px; background: #f0f0f0; }
+        .badge { background: #e1f5fe; color: #01579b; padding: 4px 8px; border-radius: 4px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <h1>Website Image Optimization Demonstration</h1>
+    <p>This example demonstrates modern HTML techniques discussed in the optimization guide: native lazy loading, next-gen formats via the <code>&lt;picture&gt;</code> element, and proper sizing dimensions to avoid Cumulative Layout Shift (CLS).</p>
+
+    <!-- Example 1: Modern picture element with WebP fallback -->
+    <div class="image-card">
+        <span class="badge">Next-Gen Format & Responsive Sizing</span>
+        <h2>1. Using WebP with Fallback</h2>
+        <p>The browser automatically picks the most efficient format it supports, saving bandwidth.</p>
+        
+        <picture>
+            <!-- Serve WebP if supported -->
+            <srcset type="image/webp" srcset="https://picsum.photos/id/1015/800/400.webp">
+            <!-- Fallback to JPEG -->
+            <img src="https://picsum.photos/id/1015/800/400.jpg" 
+                 alt="Scenic river view" 
+                 width="800" height="400"
+                 loading="lazy">
+        </picture>
+    </div>
+
+    <!-- Example 2: Native Lazy Loading for Below-the-Fold Content -->
+    <div class="image-card" style="margin-top: 600px;">
+        <span class="badge">Native Lazy Loading</span>
+        <h2>2. Below-the-Fold Image</h2>
+        <p>Using <code>loading="lazy"</code> prevents the browser from downloading this image until the user scrolls near it.</p>
+        
+        <img src="https://picsum.photos/id/1025/800/400.jpg" 
+             alt="Cute dog" 
+             width="800" height="400"
+             loading="lazy">
+    </div>
+
+</body>
+</html>
